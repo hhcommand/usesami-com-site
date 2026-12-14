@@ -41,6 +41,7 @@ input:focus-visible,button:focus-visible,a:focus-visible,.ok:focus-visible{outli
 h2.q{font-size:clamp(22px,2.6vw,28px);margin:0 0 8px}
 .link{display:inline-block;margin-top:8px;color:var(--red);font-weight:700}
 footer{padding:28px clamp(20px,6.6vw,96px);font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+p.nog{font-size:15px;max-width:760px;margin:0 0 20px;color:#555}
 footer p{font-size:14px;max-width:760px;margin:0 0 8px}
 </style>
 </head>
@@ -50,6 +51,7 @@ footer p{font-size:14px;max-width:760px;margin:0 0 8px}
 <p class="kick">One marketing agency for your med spa</p>
 <h1>Get more bookings with Sami.</h1>
 <p class="sub">Local SEO, ads and lead follow-up for med spas, done by people and AI.</p>
+<p class="nog">No guarantees. Results depend on your market, your offer and things outside our control.</p>
 <form id="hf" method="post" action="https://meetsami.ai/api/contact" autocomplete="on" novalidate>
 <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" maxlength="80" aria-describedby="e-name"><p class="ferr" id="e-name"></p></div>
 <div class="f"><label for="f-biz">Business name</label><input id="f-biz" name="business" type="text" autocomplete="organization" required aria-required="true" maxlength="120" aria-describedby="e-biz"><p class="ferr" id="e-biz"></p></div>
@@ -66,10 +68,9 @@ footer p{font-size:14px;max-width:760px;margin:0 0 8px}
 <h2 class="q">What is the audit?</h2>
 <p>We review your business with our tools, a person on our team checks the result, and we send you a short list: what to do first, what to fix and what to skip.</p>
 <p>Every business gets its own list. A person on our team checks it and emails you.</p>
-<p>No guarantees. Results depend on your market, your offer and things outside our control.</p>
 <a class="link" href="https://meetsami.ai/?utm_source=usesami.com&amp;utm_medium=email&amp;utm_campaign=medspa-launch">Visit Sami</a>
 </div></main>
-<footer><p>Sami is a service of Hustle Partner LLC. Hustle Partner LLC dba Meet Sami, 3154 Glendale Blvd, Suite 1201, Los Angeles, CA 90039. To stop getting emails from us, reply "unsubscribe" to any message from us.</p><p><a href="https://meetsami.ai/privacy" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
+<footer><p>Meet Sami is a service of Hustle Partner LLC. Hustle Partner LLC dba Meet Sami, 3154 Glendale Blvd, Suite 1201, Los Angeles, CA 90039. To stop getting emails from us, reply "unsubscribe" to any message from us.</p><p><a href="https://meetsami.ai/privacy" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
 <script>(function(){var f=document.getElementById("hf"),ok=document.getElementById("h-ok"),okp=document.getElementById("h-okp"),err=document.getElementById("f-err");if(!f)return;
 var req=[["f-name","e-name","Please enter your name.",function(v){return v.length>0}],["f-biz","e-biz","Please enter your business name.",function(v){return v.length>0}],["f-email","e-email","Please enter a valid email.",function(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}]];
 function utm(k){try{var v=new URLSearchParams(location.search).get(k)||"";v=v.replace(/[\u0000-\u001f]/g,"").trim().slice(0,100);return v.indexOf("@")>-1?"":v}catch(e){return""}}
