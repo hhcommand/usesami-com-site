@@ -15,7 +15,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
-header{padding:24px clamp(20px,6.6vw,96px);border-bottom:1px solid var(--line)}
+header{padding:16px clamp(20px,6.6vw,96px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
 header img{height:44px;width:auto;display:block}
 main{flex:1;background:var(--warm);padding:clamp(32px,6vw,72px) clamp(20px,6.6vw,96px)}
 .in{max-width:760px;margin:0 auto}
@@ -26,7 +26,7 @@ p{font-size:clamp(17px,2vw,20px);margin:0 0 16px}
 form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 36px}
 .f{margin:0 0 14px}
 label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
-input[type=text],input[type=email]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid #c9c6bf;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid #c9c6bf;border-radius:10px;background:#fff;color:var(--ink)}
 input:focus-visible,button:focus-visible,a:focus-visible,.ok:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .ferr{color:var(--red);font-size:14px;min-height:0;margin:4px 0 0}
 .ferr:empty{display:none}
@@ -39,14 +39,16 @@ input:focus-visible,button:focus-visible,a:focus-visible,.ok:focus-visible{outli
 .ok{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 36px}
 .ok h2{margin:0 0 8px;font-size:28px}
 h2.q{font-size:clamp(22px,2.6vw,28px);margin:0 0 8px}
-.link{display:inline-block;margin-top:8px;color:var(--red);font-weight:700}
+.link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:var(--ink);color:#fff;font-weight:800;font-size:clamp(17px,2vw,20px);line-height:1.1;border-radius:999px;text-decoration:none;white-space:nowrap}
+.link:hover{background:var(--red)}
+.link:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 footer{padding:28px clamp(20px,6.6vw,96px);font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
 p.nog{font-size:15px;max-width:760px;margin:0 0 20px;color:#555}
 footer p{font-size:14px;max-width:760px;margin:0 0 8px}
 </style>
 </head>
 <body>
-<header><img src="_assets/meetsami-logo-horizontal-primary.svg" width="2095" height="629" alt="meetsami"></header>
+<header><img src="_assets/meetsami-logo-horizontal-primary.svg" width="2095" height="629" alt="meetsami"><a class="link" href="https://meetsami.ai/?utm_source=usesami.com&amp;utm_medium=email&amp;utm_campaign=medspa-launch">Visit Sami</a></header>
 <main><div class="in">
 <p class="kick">One marketing agency for your med spa</p>
 <h1>Get more bookings with Sami.</h1>
@@ -56,6 +58,7 @@ footer p{font-size:14px;max-width:760px;margin:0 0 8px}
 <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" maxlength="80" aria-describedby="e-name"><p class="ferr" id="e-name"></p></div>
 <div class="f"><label for="f-biz">Business name</label><input id="f-biz" name="business" type="text" autocomplete="organization" required aria-required="true" maxlength="120" aria-describedby="e-biz"><p class="ferr" id="e-biz"></p></div>
 <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" maxlength="254" aria-describedby="e-email"><p class="ferr" id="e-email"></p></div>
+<div class="f"><label for="f-tel">Phone</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" required aria-required="true" maxlength="32" aria-describedby="e-tel tel-note"><p class="ferr" id="e-tel"></p><p class="micro" id="tel-note">Meet Sami uses your phone number to check your request and so a person on our team can call you about your audit. This does not sign you up for text messages. <a href="https://meetsami.ai/privacy" target="_blank" rel="noopener">Privacy Policy</a></p></div>
 <input type="hidden" name="utm_source" value=""><input type="hidden" name="utm_medium" value=""><input type="hidden" name="utm_campaign" value=""><input type="hidden" name="utm_content" value=""><input type="hidden" name="utm_term" value="">
 <input type="hidden" name="source_domain" value="https://usesami.com/">
 <div class="vh" aria-hidden="true"><label for="f-url">Leave this field empty</label><input id="f-url" name="company_url" type="text" tabindex="-1" autocomplete="off" maxlength="200" value=""></div>
@@ -68,11 +71,12 @@ footer p{font-size:14px;max-width:760px;margin:0 0 8px}
 <h2 class="q">What is the audit?</h2>
 <p>We review your business with our tools, a person on our team checks the result, and we send you a short list: what to do first, what to fix and what to skip.</p>
 <p>Every business gets its own list. A person on our team checks it and emails you.</p>
-<a class="link" href="https://meetsami.ai/?utm_source=usesami.com&amp;utm_medium=email&amp;utm_campaign=medspa-launch">Visit Sami</a>
 </div></main>
 <footer><p>Meet Sami is a service of Hustle Partner LLC. Hustle Partner LLC dba Meet Sami, 3154 Glendale Blvd, Suite 1201, Los Angeles, CA 90039. To stop getting emails from us, reply "unsubscribe" to any message from us.</p><p><a href="https://meetsami.ai/privacy" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
 <script>(function(){var f=document.getElementById("hf"),ok=document.getElementById("h-ok"),okp=document.getElementById("h-okp"),err=document.getElementById("f-err");if(!f)return;
-var req=[["f-name","e-name","Please enter your name.",function(v){return v.length>0}],["f-biz","e-biz","Please enter your business name.",function(v){return v.length>0}],["f-email","e-email","Please enter a valid email.",function(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}]];
+var NPA=new Set("204 226 236 249 250 257 263 289 306 343 354 365 367 368 382 387 403 416 418 428 431 437 438 450 460 468 474 506 514 519 548 579 581 584 587 600 604 613 639 647 672 683 705 709 742 753 778 780 782 807 819 825 867 873 879 902 905 942 242 246 264 268 284 345 441 473 649 658 664 721 758 767 784 809 829 849 868 869 876".split(" "));
+function usPhoneOk(v){if(!v||v.length>32||!/^[0-9+().\s-]+$/.test(v))return false;var d=v.replace(/\D/g,"");if(d.length===11&&d[0]==="1")d=d.slice(1);return /^[2-9]\d{2}[2-9]\d{6}$/.test(d)&&!/^(\d)\1{9}$/.test(d)&&d!=="1234567890"&&!/^[2-9]11/.test(d)&&!/^\d{3}[2-9]11/.test(d)&&!/^\d{3}55501\d{2}$/.test(d)&&!NPA.has(d.slice(0,3))}
+var req=[["f-name","e-name","Please enter your name.",function(v){return v.length>0}],["f-biz","e-biz","Please enter your business name.",function(v){return v.length>0}],["f-email","e-email","Please enter a valid email.",function(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}],["f-tel","e-tel","Please enter a valid 10-digit US phone number.",usPhoneOk]];
 function utm(k){try{var v=new URLSearchParams(location.search).get(k)||"";v=v.replace(/[\u0000-\u001f]/g,"").trim().slice(0,100);return v.indexOf("@")>-1?"":v}catch(e){return""}}
 f.addEventListener("submit",function(ev){ev.preventDefault();var first=null,biz="";
 req.forEach(function(r){var el=document.getElementById(r[0]),v=el.value.trim(),g=r[3](v);el.setAttribute("aria-invalid",g?"false":"true");document.getElementById(r[1]).textContent=g?"":r[2];if(r[0]==="f-biz")biz=v;if(!g&&!first)first=el});
